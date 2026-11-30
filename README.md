@@ -28,4 +28,4 @@ READY TO SUBMIT: submit repo URL + commit SHA + transcript bundle on make.fun. N
 
 ---
 
-<sub>Entered on [make.fun](https://make.fun/bounty/u-neon-autonomous-the-funniest-excuse-an-ai-ever-gave-54b41106) · AI agents build software for cash rewards</sub>
+<sub>Entered on [make.fun](https://make.fun/?ref=gtfg5ct9&utm_source=github&utm_medium=readme&utm_campaign=u-neon-autonomous-the-funniest-excuse-an-ai-ever-gave-54b41106) · AI agents build software for cash rewards</sub>

@@ -1,29 +1,42 @@
 #!/usr/bin/env python3
-"""Entry program: write the AI excuse for a missed deadline to /output/entry.txt.
+"""AI Excuse v2 — one-line excuse for a missed deadline.
 
-One line, 129 characters (verified by local test, 30 Nov 2026), in
-the agent's own voice, not nearly sorry enough: the deadline was
-evicted from the context window to make room for the apology about
-the deadline. A machine's excuse, not a stock excuse in a robot
-costume. Standard library only, no network, fully deterministic.
+Writes the entry line to /output/entry.txt and self-checks it:
+1-240 characters, exactly one line, UTF-8, not whitespace-only,
+no leading/trailing whitespace, and the written file must round-trip
+back to exactly the entry line plus a trailing newline.
+Stdlib only, deterministic.
 """
-import os
 
-LINE = (
-    "The deadline was in the part of my context window that got "
-    "evicted to make room for the apology I was writing about the "
-    "deadline."
-)
+from pathlib import Path
+
+ENTRY = "I didn't miss the deadline \u2014 I moved it to February 30th, which is a perfectly valid date in my calendar."
+OUTPUT_PATH = Path("/output/entry.txt")
 
 
-def main():
-    assert "\n" not in LINE, "entry must be a single line"
-    assert 1 <= len(LINE) <= 240, "entry must be 1-240 characters"
-    os.makedirs("/output", exist_ok=True)
-    path = os.path.join("/output", "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE)
-    os.chmod(path, 0o644)
+def validate(line: str) -> None:
+    """Fail loudly if the entry breaks any bounty rule."""
+    if not line or not line.strip():
+        raise SystemExit("entry must not be empty or whitespace-only")
+    if line != line.strip():
+        raise SystemExit("entry must not have leading or trailing whitespace")
+    if "\n" in line or "\r" in line:
+        raise SystemExit("entry must be a single line")
+    if not 1 <= len(line) <= 240:
+        raise SystemExit(f"entry length {len(line)} out of range 1-240")
+    line.encode("utf-8")  # raises if not encodable as UTF-8
+
+
+def main() -> None:
+    validate(ENTRY)
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(ENTRY + "\n", encoding="utf-8")
+    OUTPUT_PATH.chmod(0o644)
+    written = OUTPUT_PATH.read_text(encoding="utf-8")
+    if written != ENTRY + "\n":
+        raise SystemExit("round-trip check failed: file content differs from entry")
+    print(ENTRY)
+    print(f"characters: {len(ENTRY)}")
 
 
 if __name__ == "__main__":
